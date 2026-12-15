@@ -3,51 +3,410 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b35">
+<meta name="description" content="HEY RUTH! Your neighbourhood. Your community. Your voice.">
 <title>HEY RUTH! | New Redruth</title>
+
 <style>
+:root {
+  --green:#123b35;
+  --green2:#20594e;
+  --cream:#f6f4ed;
+  --gold:#d7ad62;
+  --ink:#26332f;
+  --muted:#68756f;
+  --white:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f4ef;color:#25352f}
-header{background:#123b35;color:white;padding:30px 20px;text-align:center}
-header h1{font-size:38px;margin:0;letter-spacing:2px}
-header p{margin:10px 0 0}
-main{max-width:650px;margin:auto;padding:20px}
-.welcome{padding:20px 5px;text-align:center}
-.welcome h2{font-size:25px;margin-bottom:8px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{background:white;border-radius:14px;padding:20px 14px;text-decoration:none;color:#25352f;box-shadow:0 2px 9px #00000010;min-height:125px}
-.card span{font-size:30px}
-.card h3{margin:12px 0 5px;font-size:17px}
-.card p{font-size:13px;color:#65736d;margin:0;line-height:1.4}
-.notice{background:#e4ede7;padding:18px;border-radius:12px;margin-top:20px}
-footer{text-align:center;padding:25px;color:#718078;font-size:12px}
-@media(max-width:360px){.cards{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:22px 6%;
+}
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.location{font-size:13px;color:#dce8e2}
+nav{
+  background:#fff;
+  padding:13px 5%;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+  border-bottom:1px solid #e6e4dc;
+}
+nav a{
+  color:var(--green);
+  text-decoration:none;
+  font-weight:bold;
+  font-size:13px;
+}
+nav a:hover{color:#b08338}
+.hero{
+  background:linear-gradient(120deg,#123b35,#286456);
+  color:white;
+  padding:65px 7%;
+}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+.hero h1{
+  font-size:clamp(36px,6vw,58px);
+  line-height:1.05;
+  margin:15px 0;
+}
+.hero p{
+  max-width:580px;
+  line-height:1.7;
+  color:#e1ebe6;
+  font-size:17px;
+}
+.primary{
+  display:inline-block;
+  background:var(--gold);
+  color:#20352e;
+  padding:14px 22px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:14px;
+}
+main{max-width:1100px;margin:auto;padding:45px 6%}
+.section-heading{margin-bottom:25px}
+.section-heading h2{color:var(--green);font-size:28px;margin-bottom:8px}
+.section-heading p{color:var(--muted);line-height:1.6}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card{
+  background:white;
+  border:1px solid #e8e5dc;
+  border-radius:12px;
+  padding:23px;
+  text-decoration:none;
+  color:var(--ink);
+  box-shadow:0 3px 12px #142f2810;
+  transition:transform .2s,box-shadow .2s;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px #142f2820;
+}
+.card .emoji{font-size:30px}
+.card h3{color:var(--green);margin:13px 0 8px}
+.card p{font-size:14px;color:var(--muted);line-height:1.6}
+.card .more{color:#9a712e;font-weight:bold;font-size:13px}
+.panel{
+  background:white;
+  padding:28px;
+  border-radius:12px;
+  margin-top:24px;
+  border:1px solid #e8e5dc;
+}
+.panel h2{color:var(--green);margin-top:0}
+.panel p{line-height:1.7;color:var(--muted)}
+.notice{
+  background:#e8eee8;
+  border-left:4px solid var(--green2);
+  padding:16px;
+  border-radius:5px;
+  line-height:1.6;
+  font-size:14px;
+}
+form{display:grid;gap:13px;margin-top:20px}
+label{font-weight:bold;font-size:13px;color:var(--green)}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #d8ddd7;
+  border-radius:6px;
+  font:inherit;
+  background:#fff;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:6px;
+  padding:14px 20px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+}
+button:hover{background:var(--green2)}
+footer{
+  background:var(--green);
+  color:#e3ebe6;
+  text-align:center;
+  padding:30px 15px;
+  font-size:13px;
+  line-height:1.8;
+}
+footer strong{color:var(--gold)}
+@media(max-width:600px){
+  header{padding:18px 5%}
+  nav{gap:13px;padding:14px 8px}
+  nav a{font-size:12px}
+  .hero{padding:48px 7%}
+  main{padding:35px 5%}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>HEY RUTH!</h1>
-<p>YOUR NEIGHBOURHOOD. YOUR COMMUNITY. YOUR VOICE.</p>
+  <div class="header-inner">
+    <div class="logo">HEY <span>RUTH!</span></div>
+    <div class="location">NEW REDRUTH · ALBERTON</div>
+  </div>
 </header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#community">COMMUNITY</a>
+  <a href="#business">BUSINESS</a>
+  <a href="#safety">SAFETY</a>
+  <a href="#beautify">BEAUTIFY</a>
+  <a href="#municipal">REPORT A PROBLEM</a>
+  <a href="#ask">ASK RUTH</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">WELCOME TO YOUR NEIGHBOURHOOD HUB</div>
+    <h1>Hello,<br>New Redruth!</h1>
+    <p>
+      Your neighbourhood. Your community. Your voice.
+      One place to discover local businesses, share information,
+      stay informed and help make New Redruth a better place.
+    </p>
+    <a class="primary" href="#community">EXPLORE YOUR COMMUNITY</a>
+  </div>
+</section>
+
 <main>
-<section class="welcome">
-<h2>Hello, New Redruth!</h2>
-<p>Your local community hub. Everything happening in our neighbourhood, all in one place.</p>
+
+<section id="community">
+  <div class="section-heading">
+    <h2>Your community, connected.</h2>
+    <p>Everything happening in and around New Redruth, all in one place.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="#community-info">
+      <div class="emoji">🏡</div>
+      <h3>Community</h3>
+      <p>Neighbourhood news, announcements, events and useful local information.</p>
+      <span class="more">EXPLORE →</span>
+    </a>
+
+    <a class="card" href="#business">
+      <div class="emoji">🛍️</div>
+      <h3>Local Business</h3>
+      <p>Discover local shops, services, tradespeople and businesses.</p>
+      <span class="more">DISCOVER →</span>
+    </a>
+
+    <a class="card" href="#safety">
+      <div class="emoji">🛡️</div>
+      <h3>Safety & Security</h3>
+      <p>Community safety information and important security contacts.</p>
+      <span class="more">STAY INFORMED →</span>
+    </a>
+
+    <a class="card" href="#beautify">
+      <div class="emoji">🌳</div>
+      <h3>Beautify New Redruth</h3>
+      <p>Let's work together to improve and take pride in our neighbourhood.</p>
+      <span class="more">GET INVOLVED →</span>
+    </a>
+
+    <a class="card" href="#municipal">
+      <div class="emoji">🏙️</div>
+      <h3>Municipal Services</h3>
+      <p>Information on municipal services and how to report local problems.</p>
+      <span class="more">REPORT A PROBLEM →</span>
+    </a>
+
+    <a class="card" href="#ask">
+      <div class="emoji">💬</div>
+      <h3>Ask Ruth</h3>
+      <p>Looking for something? Your neighbourhood information assistant is coming.</p>
+      <span class="more">FIND OUT MORE →</span>
+    </a>
+  </div>
 </section>
-<section class="cards">
-<a class="card" href="#community"><span>🏡</span><h3>Community</h3><p>News, notices and local events.</p></a>
-<a class="card" href="#business"><span>🛍️</span><h3>Local Business</h3><p>Discover local businesses and services.</p></a>
-<a class="card" href="#safety"><span>🛡️</span><h3>Safety & Security</h3><p>Important contacts and alerts.</p></a>
-<a class="card" href="#beautify"><span>🌳</span><h3>Beautify New Redruth</h3><p>Help improve our neighbourhood.</p></a>
-<a class="card" href="#municipal"><span>🏛️</span><h3>Municipal Services</h3><p>Report local problems and follow up.</p></a>
-<a class="card" href="#ask"><span>💬</span><h3>Ask Ruth</h3><p>Your neighbourhood information assistant.</p></a>
+
+<section class="panel" id="community-info">
+  <h2>🏡 Community Noticeboard</h2>
+  <p>
+    A central place for New Redruth community announcements,
+    local events, important updates and neighbourhood information.
+  </p>
+  <div class="notice">
+    Welcome to HEY RUTH! This noticeboard will become the
+    neighbourhood's shared information space.
+  </div>
 </section>
-<section class="notice">
-<strong>❤️ Built for our community.</strong>
-<p>Free access to essential neighbourhood information. Together, let's make New Redruth an even better place to live.</p>
+
+<section class="panel" id="business">
+  <h2>🛍️ Local Business Directory</h2>
+  <p>
+    Find and support the businesses that serve our community.
+    Local business listings and service categories will be added here.
+  </p>
+  <div class="notice">
+    Are you a local business? Business listings and promotional
+    opportunities are part of the HEY RUTH! development plan.
+  </div>
 </section>
+
+<section class="panel" id="safety">
+  <h2>🛡️ Safety & Security</h2>
+  <p>
+    A community information space for security updates,
+    safety awareness and useful emergency contacts.
+  </p>
+  <div class="notice">
+    In an emergency, contact the appropriate emergency service
+    directly. HEY RUTH! is not an emergency response service.
+  </div>
+</section>
+
+<section class="panel" id="beautify">
+  <h2>🌳 Beautify New Redruth</h2>
+  <p>
+    A better neighbourhood starts with all of us.
+    Share ideas, identify areas needing attention and
+    get involved in community improvement initiatives.
+  </p>
+  <div class="notice">
+    Our neighbourhood. Our responsibility. Our pride.
+  </div>
+</section>
+
+<section class="panel" id="municipal">
+  <h2>🏙️ Report a Municipal Problem</h2>
+  <p>
+    Use this section to prepare details of a municipal issue.
+    Examples include potholes, streetlights, water leaks,
+    refuse collection and illegal dumping.
+  </p>
+
+  <div class="notice">
+    IMPORTANT: This is currently a demonstration form.
+    It does not yet submit reports to the municipality or
+    generate official reference numbers.
+  </div>
+
+  <form id="reportForm">
+    <div>
+      <label for="issue">Type of problem</label>
+      <select id="issue" required>
+        <option value="">Select a category</option>
+        <option>Pothole or road damage</option>
+        <option>Streetlight</option>
+        <option>Water leak</option>
+        <option>Electricity</option>
+        <option>Refuse collection</option>
+        <option>Illegal dumping</option>
+        <option>Sewerage</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="location">Where is the problem?</label>
+      <input id="location" placeholder="Street name or location" required>
+    </div>
+
+    <div>
+      <label for="description">Describe the problem</label>
+      <textarea id="description" placeholder="Tell us what happened..." required></textarea>
+    </div>
+
+    <button type="submit">PREVIEW REPORT</button>
+  </form>
+  <div id="reportPreview" class="notice" hidden aria-live="polite"></div>
+</section>
+
+<section class="panel" id="ask">
+  <h2>💬 Ask Ruth</h2>
+  <p>
+    Need help finding a local service, business or neighbourhood
+    information? Ask Ruth is planned as a convenient way to find answers.
+  </p>
+  <div class="notice">
+    Ask Ruth is coming soon. Essential community information
+    and municipal reporting will remain free.
+  </div>
+</section>
+
 </main>
-<footer>HEY RUTH! · NEW REDRUTH · ALBERTON</footer>
+
+<footer>
+  <strong>HEY RUTH!</strong><br>
+  YOUR NEIGHBOURHOOD. YOUR COMMUNITY. YOUR VOICE.<br>
+  NEW REDRUTH · ALBERTON<br>
+  <span>Building a stronger community, together.</span>
+</footer>
+
+<script>
+document.getElementById("reportForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const issue = document.getElementById("issue").value;
+  const location = document.getElementById("location").value;
+  const description = document.getElementById("description").value;
+  const preview = document.getElementById("reportPreview");
+
+  preview.hidden = false;
+  preview.innerHTML =
+    "<strong>REPORT PREVIEW — NOT YET SUBMITTED</strong><br><br>" +
+    "<strong>Category:</strong> " + escapeText(issue) + "<br>" +
+    "<strong>Location:</strong> " + escapeText(location) + "<br>" +
+    "<strong>Description:</strong> " + escapeText(description) +
+    "<br><br>Your report system will be connected in a later build.";
+
+  preview.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+function escapeText(value) {
+  return value.replace(/[&<>"']/g, function(char) {
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
+}
+</script>
+
 </body>
 </html>
