@@ -184,7 +184,27 @@ footer strong{color:var(--gold)}
     <div class="location">NEW REDRUTH · ALBERTON</div>
   </div>
 </header>
+<section id="register" class="section">
+  <div class="container">
+    <h2>JOIN THE HEY RUTH! COMMUNITY</h2>
+    <p>Your neighbourhood. Your community. Your voice.</p>
+    <p>Registration is free. Essential community information is always free.</p>
 
+    <form id="registrationForm">
+      <label for="residentName">Your name</label>
+      <input type="text" id="residentName" placeholder="Enter your name" required>
+
+      <label for="residentMobile">Mobile number</label>
+      <input type="tel" id="residentMobile" placeholder="e.g. 0821234567" required>
+
+      <label for="residentSuburb">Your suburb</label>
+      <input type="text" id="residentSuburb" value="New Redruth" required>
+
+      <button type="submit">JOIN HEY RUTH!</button>
+      <p id="registrationMessage" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 <nav>
   <a href="#home">HOME</a>
   <a href="#community">COMMUNITY</a>
@@ -407,6 +427,23 @@ function escapeText(value) {
   });
 }
 </script>
+<script>
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
 
+  const name = document.getElementById("residentName").value.trim();
+  const mobile = document.getElementById("residentMobile").value.trim();
+  const suburb = document.getElementById("residentSuburb").value.trim();
+
+  if (!name || !mobile || !suburb) {
+    document.getElementById("registrationMessage").textContent =
+      "Please complete all fields.";
+    return;
+  }
+
+  document.getElementById("registrationMessage").textContent =
+    "Thank you, " + name + "! Your registration details are ready. Account activation is coming soon.";
+});
+</script>
 </body>
 </html>
